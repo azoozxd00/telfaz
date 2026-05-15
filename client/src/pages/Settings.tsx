@@ -5,8 +5,7 @@ import { motion } from 'framer-motion';
 import { useAuth } from '@/contexts/AuthContext';
 import { useTheme } from '@/contexts/ThemeContext';
 import { toast } from 'sonner';
-
-declare const puter: any;
+import { getPuter } from '@/lib/puter';
 
 export default function Settings() {
   const [, navigate] = useLocation();
@@ -17,10 +16,9 @@ export default function Settings() {
   const clearHistory = async () => {
     setClearing(true);
     try {
-      if (typeof puter !== 'undefined' && puter.kv) {
-        await puter.kv.del('telfaz_chat_history');
-        await puter.kv.del('telfaz_image_history');
-      }
+      const p = await getPuter();
+      await p.kv.del('telfaz_chat_history');
+      await p.kv.del('telfaz_image_history');
       toast.success('History cleared successfully');
     } catch (e) {
       toast.error('Failed to clear history');

@@ -1,9 +1,10 @@
-import { useState, useRef } from 'react';
+import { useState } from 'react';
 import { useLocation } from 'wouter';
 import { ArrowLeft, Wand2, Download, Loader2, ImageIcon } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { getPuter } from '@/lib/puter';
 
-declare const puter: any;
+const STUDIO_IMG = 'https://d2xsxph8kpxj0f.cloudfront.net/95770909/cYyF9ZSZgQwLoQmoeHFEt3/telfaz-image-studio-cXDtAWasdkcq6KQePx2HKi.webp';
 
 interface GeneratedImage {
   id: string;
@@ -11,8 +12,6 @@ interface GeneratedImage {
   url: string;
   timestamp: number;
 }
-
-const STUDIO_IMG = 'https://d2xsxph8kpxj0f.cloudfront.net/95770909/cYyF9ZSZgQwLoQmoeHFEt3/telfaz-image-studio-cXDtAWasdkcq6KQePx2HKi.webp';
 
 export default function ImageStudio() {
   const [, navigate] = useLocation();
@@ -28,11 +27,12 @@ export default function ImageStudio() {
     setIsGenerating(true);
 
     try {
-      const imageEl = await puter.ai.txt2img(prompt.trim());
-      
+      const p = await getPuter();
+      const imageEl = await p.ai.txt2img(prompt.trim());
+
       // txt2img returns an <img> element, get its src
       const imageUrl = imageEl.src;
-      
+
       const newImage: GeneratedImage = {
         id: Date.now().toString(),
         prompt: prompt.trim(),
@@ -42,11 +42,11 @@ export default function ImageStudio() {
 
       setCurrentImage(imageUrl);
       setGeneratedImages(prev => [newImage, ...prev]);
-      
+
       // Save to Puter KV
       try {
         const history = [newImage, ...generatedImages].slice(0, 20);
-        await puter.kv.set('telfaz_image_history', JSON.stringify(history));
+        await p.kv.set('telfaz_image_history', JSON.stringify(history));
       } catch (e) {
         console.log('Could not save image history');
       }
@@ -58,10 +58,10 @@ export default function ImageStudio() {
     }
   };
 
-  const downloadImage = (url: string, prompt: string) => {
+  const downloadImage = (url: string, promptText: string) => {
     const a = document.createElement('a');
     a.href = url;
-    a.download = `telfaz-${prompt.slice(0, 30).replace(/\s+/g, '-')}.png`;
+    a.download = `telfaz-${promptText.slice(0, 30).replace(/\s+/g, '-')}.png`;
     a.click();
   };
 

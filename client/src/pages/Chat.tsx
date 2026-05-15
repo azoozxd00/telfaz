@@ -3,8 +3,7 @@ import { useLocation } from 'wouter';
 import { ArrowLeft, Send, Plus, Loader2, Bot, User, Sparkles } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Streamdown } from 'streamdown';
-
-declare const puter: any;
+import { getPuter } from '@/lib/puter';
 
 interface Message {
   id: string;
@@ -43,12 +42,11 @@ export default function Chat() {
   useEffect(() => {
     const loadHistory = async () => {
       try {
-        if (typeof puter !== 'undefined' && puter.kv) {
-          const saved = await puter.kv.get('telfaz_chat_history');
-          if (saved) {
-            const parsed = JSON.parse(saved);
-            if (Array.isArray(parsed)) setMessages(parsed.slice(-50));
-          }
+        const p = await getPuter();
+        const saved = await p.kv.get('telfaz_chat_history');
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed)) setMessages(parsed.slice(-50));
         }
       } catch (e) {
         console.log('Could not load chat history');
@@ -60,9 +58,8 @@ export default function Chat() {
   // Save history to Puter KV
   const saveHistory = useCallback(async (msgs: Message[]) => {
     try {
-      if (typeof puter !== 'undefined' && puter.kv) {
-        await puter.kv.set('telfaz_chat_history', JSON.stringify(msgs.slice(-50)));
-      }
+      const p = await getPuter();
+      await p.kv.set('telfaz_chat_history', JSON.stringify(msgs.slice(-50)));
     } catch (e) {
       console.log('Could not save chat history');
     }
@@ -86,13 +83,15 @@ export default function Chat() {
     setStreamingContent('');
 
     try {
+      const p = await getPuter();
+
       // Build conversation context (last 10 messages)
       const context = newMessages.slice(-10).map(m => ({
         role: m.role,
         content: m.content,
       }));
 
-      const response = await puter.ai.chat(context, {
+      const response = await p.ai.chat(context, {
         model: selectedModel,
         stream: true,
       });

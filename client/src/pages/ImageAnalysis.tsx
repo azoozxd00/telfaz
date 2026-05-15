@@ -3,8 +3,7 @@ import { useLocation } from 'wouter';
 import { ArrowLeft, Upload, Link as LinkIcon, Eye, Loader2 } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { Streamdown } from 'streamdown';
-
-declare const puter: any;
+import { getPuter } from '@/lib/puter';
 
 const VISION_IMG = 'https://d2xsxph8kpxj0f.cloudfront.net/95770909/cYyF9ZSZgQwLoQmoeHFEt3/telfaz-vision-63xGMM9qsfSRMK4xt8ANMC.webp';
 
@@ -37,7 +36,8 @@ export default function ImageAnalysis() {
     setIsAnalyzing(true);
 
     try {
-      const response = await puter.ai.chat(
+      const p = await getPuter();
+      const response = await p.ai.chat(
         'Analyze this image in detail. Describe what you see, including objects, colors, composition, mood, and any text visible.',
         imageUrl.trim(),
         { model: 'gpt-4o-mini' }

@@ -3,8 +3,7 @@ import { useLocation } from 'wouter';
 import { ArrowLeft, MessageSquare, Image, Trash2, Clock, Loader2 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { toast } from 'sonner';
-
-declare const puter: any;
+import { getPuter } from '@/lib/puter';
 
 interface ChatMessage {
   id: string;
@@ -34,18 +33,17 @@ export default function History() {
   const loadHistory = async () => {
     setLoading(true);
     try {
-      if (typeof puter !== 'undefined' && puter.kv) {
-        const chatData = await puter.kv.get('telfaz_chat_history');
-        if (chatData) {
-          const parsed = JSON.parse(chatData);
-          if (Array.isArray(parsed)) setChatHistory(parsed);
-        }
+      const p = await getPuter();
+      const chatData = await p.kv.get('telfaz_chat_history');
+      if (chatData) {
+        const parsed = JSON.parse(chatData);
+        if (Array.isArray(parsed)) setChatHistory(parsed);
+      }
 
-        const imgData = await puter.kv.get('telfaz_image_history');
-        if (imgData) {
-          const parsed = JSON.parse(imgData);
-          if (Array.isArray(parsed)) setImageHistory(parsed);
-        }
+      const imgData = await p.kv.get('telfaz_image_history');
+      if (imgData) {
+        const parsed = JSON.parse(imgData);
+        if (Array.isArray(parsed)) setImageHistory(parsed);
       }
     } catch (e) {
       console.log('Could not load history');
@@ -56,9 +54,8 @@ export default function History() {
 
   const clearChat = async () => {
     try {
-      if (typeof puter !== 'undefined' && puter.kv) {
-        await puter.kv.del('telfaz_chat_history');
-      }
+      const p = await getPuter();
+      await p.kv.del('telfaz_chat_history');
       setChatHistory([]);
       toast.success('Chat history cleared');
     } catch (e) {
@@ -68,9 +65,8 @@ export default function History() {
 
   const clearImages = async () => {
     try {
-      if (typeof puter !== 'undefined' && puter.kv) {
-        await puter.kv.del('telfaz_image_history');
-      }
+      const p = await getPuter();
+      await p.kv.del('telfaz_image_history');
       setImageHistory([]);
       toast.success('Image history cleared');
     } catch (e) {

@@ -1,6 +1,5 @@
 import { createContext, useContext, useState, useEffect, useCallback, type ReactNode } from 'react';
-
-declare const puter: any;
+import { getPuter } from '@/lib/puter';
 
 interface User {
   username: string;
@@ -24,16 +23,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
-    // Check if user is already authenticated
     const checkAuth = async () => {
       try {
-        if (typeof puter !== 'undefined' && puter.auth) {
-          const isSignedIn = puter.auth.isSignedIn();
-          if (isSignedIn) {
-            const userInfo = await puter.auth.getUser();
-            if (userInfo && !userInfo.is_temp) {
-              setUser(userInfo);
-            }
+        const p = await getPuter();
+        const isSignedIn = p.auth.isSignedIn();
+        if (isSignedIn) {
+          const userInfo = await p.auth.getUser();
+          if (userInfo && !userInfo.is_temp) {
+            setUser(userInfo);
           }
         }
       } catch (e) {
@@ -47,12 +44,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const signIn = useCallback(async () => {
     try {
-      if (typeof puter !== 'undefined' && puter.auth) {
-        await puter.auth.signIn();
-        const userInfo = await puter.auth.getUser();
-        if (userInfo) {
-          setUser(userInfo);
-        }
+      const p = await getPuter();
+      await p.auth.signIn();
+      const userInfo = await p.auth.getUser();
+      if (userInfo) {
+        setUser(userInfo);
       }
     } catch (e) {
       console.error('Sign in failed:', e);
@@ -60,11 +56,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
   }, []);
 
-  const signOut = useCallback(() => {
+  const signOut = useCallback(async () => {
     try {
-      if (typeof puter !== 'undefined' && puter.auth) {
-        puter.auth.signOut();
-      }
+      const p = await getPuter();
+      p.auth.signOut();
       setUser(null);
     } catch (e) {
       console.error('Sign out failed:', e);
