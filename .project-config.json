@@ -1,0 +1,35 @@
+{
+  "build_command": "pnpm run build",
+  "capabilities": [],
+  "dev_command": "pnpm run dev",
+  "env_vars": {},
+  "experiments": null,
+  "git_remote": {
+    "repo_url": "s3://vida-prod-gitrepo/webdev-git/95770909/cYyF9ZSZgQwLoQmoeHFEt3",
+    "access_key_id": "ASIAZV3A2ECZA7JH4TT4",
+    "secret_access_key": "dWKl9EN34SAZ8mIv4KJ3N759lhYZ6wTO+RGqFWS/",
+    "session_token": "IQoJb3JpZ2luX2VjEKf//////////wEaCXVzLWVhc3QtMSJHMEUCIBS8i51JyUCJL07EyeuwAN4/wM8GqGwhS3k51zhOHTj1AiEA5G45QS8+UBBWbsh3VDiC6X2VYmcR9zddO+jq6VCG7HMq4gMIcBAEGgw2NjUzODYwOTg4NjYiDKTJmn6oVMAmysyOyiq/A2g0zmSllURI4qUO0k+MhrNZamQ+quj2YIo9iqxBIxjv6jS/Yhx1znGZJuEDHKuD0rXzAL1SuUSLVcfJRh28zcJecF/ov8fvSJfSAIYNDkGxPF1e6Pa3XCE4k47Un/cx4RWIwg4J/FbbVhHTPzLs/rVmu6t0I891UtJKDman3xIPgmM/fdCZf3C8wZVxr8w+S+vURU01pnZu6LvqFSKYURSruaUhmmmQtWDWyLYMx/zOuoHsbuBjQ7Onk0/M5yn3pgQilk/xuOm/YltTkLBp6NsLTxJs0SbZpEHuU9oOyHj0xg7II9ShVj1kWjiCr9T7O+xOvt4GIUEejxMjf7qe1ABjDlGf9lAdyTlQEDefPXdd9FFTbOQMAj+073tsNZzZXTs+GSIV0EpmqOyRRDe0XAc10ZtXb4NMUi2nJIUL1UIDIqTIKKUhTGE0cXJc73ePVPJen7iD0W5Kxp03THajTRIMiW+ecES6x6ujaYT+YOSV0m8MOCQXSPsdEeAvdH0hLSLyJ5oOvcrP5lNX9EvGuOlGfSxmRRhzHS6lXpXW9sqH/tZbZrFFdV5Chsgd/sV+eEdz6qyejrhc8qKv6jNrVjDXiZvQBjqdAb0BH0xg8dtk3BpHwkx3gxHu4j0W52tem6k94Pp5iY2+6spBKA+yWcJKzkgtswuGmQPiYLajt8r4YNrq/5WqPlBjc8VuMhLhO8wsKr4khmH+bSn6by/RY1GXq9hJnQ+5RVa1UGWpMWY5JyzTNI9KtthZgWITlXMkKj123lOsWkSJcp96RBiwe1H5zUo88MAV9YxT0CL5H2GVU/9WwCo=",
+    "expiration": "2026-05-15T19:01:43.000Z"
+  },
+  "name": "telfaz",
+  "path": "/home/ubuntu/telfaz",
+  "port": 3000,
+  "secrets": {
+    "BUILT_IN_FORGE_API_KEY": "fsvKVxYsLApaRTSRGjiVWJ",
+    "BUILT_IN_FORGE_API_URL": "https://forge.manus.ai",
+    "JWT_SECRET": "BxDDc96WV4zZo3bUsNtwv7",
+    "OAUTH_SERVER_URL": "https://api.manus.im",
+    "OWNER_NAME": "A MM",
+    "OWNER_OPEN_ID": "LW9dN5mAyRjDvBSYeRHXkX",
+    "VITE_ANALYTICS_ENDPOINT": "https://manus-analytics.com",
+    "VITE_ANALYTICS_WEBSITE_ID": "eff851cd-b895-4f95-825b-c8d2ea9085ec",
+    "VITE_APP_ID": "cYyF9ZSZgQwLoQmoeHFEt3",
+    "VITE_APP_LOGO": "",
+    "VITE_APP_TITLE": "Telfaz",
+    "VITE_FRONTEND_FORGE_API_KEY": "eQsWjF9z4UBHNf7piuA48e",
+    "VITE_FRONTEND_FORGE_API_URL": "https://forge.manus.ai",
+    "VITE_OAUTH_PORTAL_URL": "https://manus.im"
+  },
+  "template_id": "web-static",
+  "test_command": "pnpm test"
+}
